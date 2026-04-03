@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SnapGram</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <h1 class="brand">SnapGram</h1>
+        <nav>
+          <button class="nav-item active">🏠 Home</button>
+          <button class="nav-item">🔍 Explore</button>
+          <button class="nav-item">🎬 Reels</button>
+          <button class="nav-item">💌 Messages</button>
+          <button class="nav-item">🔔 Notifications</button>
+          <button class="nav-item">👤 Profile</button>
+        </nav>
+      </aside>
+
+      <main class="content">
+        <header class="top-bar">
+          <input type="search" placeholder="Search creators" />
+          <button id="newPostBtn" class="cta">+ New Post</button>
+        </header>
+
+        <section class="stories" id="stories"></section>
+        <section class="feed" id="feed"></section>
+      </main>
+
+      <aside class="suggestions">
+        <h2>Suggested for you</h2>
+        <ul id="suggestions"></ul>
+      </aside>
+    </div>
+
+    <dialog id="postDialog">
+      <form id="postForm">
+        <h3>Create Post</h3>
+        <label>
+          Username
+          <input name="username" required maxlength="20" />
+        </label>
+        <label>
+          Image URL
+          <input name="image" type="url" required />
+        </label>
+        <label>
+          Caption
+          <textarea name="caption" required maxlength="180"></textarea>
+        </label>
+        <menu>
+          <button type="button" id="cancelPost">Cancel</button>
+          <button type="submit" class="cta">Share</button>
+        </menu>
+      </form>
+    </dialog>
+
+    <template id="postTemplate">
+      <article class="post">
+        <header class="post-head">
+          <div class="avatar"></div>
+          <div>
+            <p class="username"></p>
+            <small class="meta"></small>
+          </div>
+        </header>
+        <img class="post-image" alt="Post image" />
+        <section class="post-actions">
+          <button class="like-btn" aria-label="Like post">♡</button>
+          <button class="comment-btn" aria-label="Comment on post">💬</button>
+          <button class="save-btn" aria-label="Save post">🔖</button>
+        </section>
+        <p class="likes"></p>
+        <p class="caption"></p>
+        <form class="comment-form">
+          <input placeholder="Add a comment..." maxlength="120" />
+          <button type="submit">Post</button>
+        </form>
+      </article>
+    </template>
+
+    <script src="app.js" type="module"></script>
+  </body>
+</html>
