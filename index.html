@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Pixtergram</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="left-rail">
+        <h1 class="brand">Pixtergram</h1>
+        <nav>
+          <button class="nav-item active">Home</button>
+          <button class="nav-item">Search</button>
+          <button class="nav-item">Explore</button>
+          <button class="nav-item">Reels</button>
+          <button class="nav-item">Messages</button>
+        </nav>
+      </aside>
+
+      <main class="feed-wrap">
+        <section class="stories" id="stories"></section>
+        <section id="feed" class="feed"></section>
+      </main>
+
+      <aside class="right-rail">
+        <div class="profile-card">
+          <img src="https://picsum.photos/seed/me/80/80" alt="Your avatar" />
+          <div>
+            <p class="username">you_creator</p>
+            <p class="name">Your Account</p>
+          </div>
+        </div>
+
+        <div class="theme-switch">
+          <label for="themeToggle">Dark mode</label>
+          <input id="themeToggle" type="checkbox" />
+        </div>
+
+        <div class="suggestions">
+          <h2>Suggested for you</h2>
+          <ul id="suggestions"></ul>
+        </div>
+      </aside>
+    </div>
+
+    <template id="postTemplate">
+      <article class="post">
+        <header class="post-header">
+          <img class="avatar" alt="" />
+          <div>
+            <p class="post-user"></p>
+            <p class="post-location"></p>
+          </div>
+        </header>
+        <img class="post-image" alt="" />
+        <div class="post-actions">
+          <button class="icon like-btn">♡</button>
+          <button class="icon">💬</button>
+          <button class="icon">✈</button>
+        </div>
+        <p class="likes"></p>
+        <p class="caption"></p>
+        <ul class="comments"></ul>
+        <form class="comment-form">
+          <input
+            type="text"
+            placeholder="Add a comment..."
+            maxlength="120"
+            aria-label="Add a comment"
+          />
+          <button type="submit">Post</button>
+        </form>
+      </article>
+    </template>
+
+    <script src="app.js"></script>
+  </body>
+</html>
